@@ -10,18 +10,14 @@
  LIBS = 
 --- zapret-71.2.orig/nfq/Makefile
 +++ zapret-71.2/nfq/Makefile
-@@ -1,10 +1,9 @@
- CC ?= 
+@@ -1,6 +1,6 @@
+ CC ?= cc
  OPTIMIZE ?= -Os
--CFLAGS += -std=gnu99 $(OPTIMIZE) -flto=auto -ffunction-sections -fdata-sections
+-CFLAGS += -std=gnu99 $(OPTIMIZE) -flto=auto
 +CFLAGS += -std=gnu99 $(OPTIMIZE)
  CFLAGS_SYSTEMD = -DUSE_SYSTEMD
  CFLAGS_BSD = -Wno-address-of-packed-member
  CFLAGS_CYGWIN = -Wno-address-of-packed-member -static
--LDFLAGS += -flto=auto
- LDFLAGS_ANDROID = -Wl,--gc-sections -llog
- LDFLAGS_BSD = -Wl,--gc-sections
- LDFLAGS_LINUX = -Wl,--gc-sections
 --- zapret-71.2.orig/nfq/sec.c
 +++ zapret-71.2/nfq/sec.c
 @@ -13,7 +13,7 @@
@@ -106,17 +102,14 @@
  
 --- zapret-71.2.orig/tpws/Makefile
 +++ zapret-71.2/tpws/Makefile
-@@ -1,9 +1,8 @@
+@@ -1,6 +1,6 @@
  CC ?= cc
  OPTIMIZE ?= -Os
--CFLAGS += -std=gnu99 $(OPTIMIZE) -flto=auto -ffunction-sections -fdata-sections
+-CFLAGS += -std=gnu99 $(OPTIMIZE) -flto=auto
 +CFLAGS += -std=gnu99 $(OPTIMIZE)
  CFLAGS_SYSTEMD = -DUSE_SYSTEMD
  CFLAGS_BSD = -Wno-address-of-packed-member
--LDFLAGS += -flto=auto
- LDFLAGS_ANDROID = -Wl,--gc-sections -llog
- LDFLAGS_BSD = -Wl,--gc-sections
- LDFLAGS_LINUX = -Wl,--gc-sections
+ LDFLAGS_ANDROID = -llog
 --- zapret-71.2.orig/tpws/sec.c
 +++ zapret-71.2/tpws/sec.c
 @@ -11,7 +11,7 @@
